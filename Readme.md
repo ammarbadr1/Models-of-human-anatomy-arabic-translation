@@ -1,3 +1,23 @@
+# Z-Anatomy — النسخة العربية (فرع `arabic`)
+
+<div dir="rtl">
+
+هذا الفرع يضيف **عمودًا عربيًا (`العربية`) إلى ملف `TA2.csv`** يغطي أسماء جميع البنى التشريحية (7298 مصطلحًا) في Z-Anatomy.
+
+- **المرجعية:** المصطلحات مبنية على المصطلحات التشريحية الدولية (TA2) وعلى أسلوب **المعجم الطبي الموحد** والمصطلحات المعتمدة في كليات الطب السورية (مثل: إنسي/وحشي، دانٍ/قاصٍ، ثقبة، ميزاب، ناتئ، لقمة، الوريد الفرد، العفج، الوطاء).
+- **رموز الفقرات:** ر = رقبية (C)، ص = صدرية (T)، ق = قطنية (L)، ع = عجزية (S)؛ مثال: `القرص بين الفقري ق4–ق5`.
+- **الأرقام الرومانية** لأزواج الأعصاب القحفية وقطع الرئة والكبد والمخيخ أُبقيت كما هي (مثل `العصب المبهم (X)`).
+- **ما بين قوسين** في الأصل الإنجليزي (البنى الاختيارية أو المتغيرة) بقي بين قوسين.
+- **لم تُترجم التعاريف بعد**؛ الخطوة الحالية هي الأسماء فقط.
+
+الترجمة مسودة أولى أعدّت بمساعدة الذكاء الاصطناعي وتحتاج إلى مراجعة من مختصين. المساهمات والتصحيحات مرحَّب بها عبر Issues أو Pull Requests.
+
+الترخيص: كالمشروع الأصلي، [CC BY-SA 4.0](http://creativecommons.org/licenses/by-sa/4.0/).
+
+</div>
+
+---
+
 # Z-Anatomy
 This repository contains the Blender template of the Z-Anatomy Project.  
 It includes models derived from 'BodyParts3D' and definitions that heavily rely on Wikipedia.  
@@ -94,3 +114,4 @@ Carlos TORRES VILLAR (Spanish translation of the anatomical structures)
 Paola Perin, Daniele Cossellu, Elisa Vivado (Italian translation of the anatomical structures)
 Jadwiga Palosz (Polish translation of the anatomical structures)
 Shariar Ahmadpour (Parsi translation of the anatomical structures)
+Ammar Bader (Arabic translation of the anatomical structures, draft)
