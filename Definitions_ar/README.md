@@ -2,7 +2,7 @@
 
 - `pilot_upper_limb.json`: Arabic translation of 122 definitions of the upper-limb bones (and a few pelvis entries), extracted from the Text datablocks of `Startup.blend`. Fields: `idx` (row in TA2.csv, 0-based data row), `name` (Blender text name), `ar_name`, `ar` (normal Arabic).
 - `lower_limb_bones.json`: 153 definitions of the bones of the lower limb and pelvis (same fields).
-- `vertebral_column_thorax.json`: 101 definitions of the vertebrae, sacrum, coccyx, ribs, sternum and bony thorax.
+- `vertebral_column_thorax.json`: 138 definitions of the vertebrae, sacrum, coccyx, ribs, sternum and bony thorax (unit complete, long definitions included).
 - `skull.json`: 386 definitions of the skull unit: general skeleton terms, cranium and its bones, facial bones, mandible, hyoid bone, auditory ossicles, teeth, and the cartilages of the nose, ear and larynx.
 - The skull unit is complete, long definitions included (for example Bone, Bone marrow, Mandible, Hyoid bone, the molar teeth). The other units still cover only definitions of up to about 520 words.
 - Where several structures share one English source text (incisors, canines, premolars, molars), the same Arabic text is used under each structure name.
