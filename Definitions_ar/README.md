@@ -9,7 +9,7 @@
 - Source error: in `Startup.blend` all 28 individual phalanx entries (proximal, middle and distal phalanges of each finger and toe) carry the Wikipedia article on the military formation "Phalanx" instead of an anatomy text. That article was not translated; each of these entries has a short original Arabic anatomy text instead, ending with a note that says so. The general entries "Phalanges of hand" and "Phalanges of foot" are normal anatomy texts and are translated.
 - `school_simple.json`: short plain-language texts for 9 main bones, for school level.
 - `*_blender.json`: the same text pre-shaped for Blender (see below).
-- `pilot_upper_limb_blender.json`: the same text pre-shaped and visually reordered so it reads correctly in Blender, which does not support Arabic shaping or right-to-left text yet. Generated with `tools/ar_blender_shape.py`; do not edit by hand.
+- How the Blender copies are made: Blender lays text out left to right (Blender 5.3 joins the letters of a word but keeps the words in left-to-right order), so normal Arabic reads backwards. `tools/ar_blender_shape.py` joins the letters, wraps each definition at 60 characters, reverses each line and right-aligns it for the monospaced Text Editor. Regenerate the copies with that script after any edit; do not edit them by hand.
 
 Source: the English definitions come from Wikipedia (CC BY-SA); each translation keeps the original article link. This translation is a draft and needs expert review.
 
