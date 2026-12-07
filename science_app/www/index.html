@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>منهج العلوم بالموديلات</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* VOICE: a calm anatomy textbook for middle-school teachers and students.
+   IDEA: an atlas plate: specimen on the left, the lesson notes in the margin.
+   PICTURE: the live 3D Z-Anatomy model, large and sticky, that every lesson drives.
+   COLOUR and TYPE: bone ivory ground, ink text, anatomical red accent, deep teal support; Naskh headings, Plex Sans Arabic body.
+   LAYOUT: unit tabs on top; lessons column at the right, model plate at the left; stacks with the model first on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f1e7,#15130f);--paper:light-dark(#fffdf8,#1e1b16);--ink:light-dark(#1f1b16,#efe8dc);--mute:light-dark(#6b6256,#a99f90);--line:light-dark(#e1d8c8,#353026);--red:light-dark(#a8232b,#ef6b6f);--teal:light-dark(#1f4e5a,#7fc1cf);--plate:light-dark(#ece5d6,#0f0e0b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Naskh Arabic",serif;line-height:1.25;text-wrap:balance;margin:0}
+.top{padding:22px max(4vw,16px) 10px;display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline}
+.top h1{font-size:clamp(26px,3.4vw,40px)}.top p{margin:0;color:var(--mute);max-width:70ch}
+nav#tabs{display:flex;gap:6px;overflow-x:auto;padding:8px max(4vw,16px) 12px;border-bottom:1px solid var(--line);scrollbar-width:thin}
+nav#tabs a{flex:none;text-decoration:none;color:var(--ink);padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:14px;min-height:40px;display:flex;align-items:center;gap:8px}
+nav#tabs a b{color:var(--red)}nav#tabs a.on{background:var(--teal);color:var(--paper);border-color:var(--teal)}nav#tabs a.on b{color:inherit}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:0;align-items:start}
+#lessons{padding:20px max(3vw,16px) 60px;display:grid;gap:14px}
+.uhead span{color:var(--red);font-weight:600;font-size:14px}.uhead h2{font-size:30px}.uhead p{margin:.3em 0 0;color:var(--mute)}
+.card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;cursor:pointer;transition:border-color .2s}
+.card.on{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+.num{font:700 20px "Noto Naskh Arabic",serif;color:var(--red);padding-top:2px}
+.card h3{font-size:20px;margin-bottom:6px}.card p{margin:.25em 0}.card em{font-style:normal;font-weight:600;color:var(--teal)}.ask{color:var(--mute)}
+.open{margin-top:10px;font:inherit;font-size:14px;padding:9px 14px;min-height:44px;border-radius:10px;border:1px solid var(--teal);background:transparent;color:var(--teal);cursor:pointer}
+.card.on .open{background:var(--teal);color:var(--paper)}
+#plate{position:sticky;top:0;height:100vh;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--plate)}
+#viewer{position:relative;flex:1;border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,light-dark(#fffaf0,#2a261f),light-dark(#e3dac8,#0d0c0a))}
+#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#vtitle{position:absolute;top:12px;right:14px;left:14px;font:700 18px "Noto Naskh Arabic",serif;pointer-events:none}
+#status{position:absolute;inset:auto 14px 14px auto;background:var(--paper);border:1px solid var(--line);padding:6px 12px;border-radius:8px;font-size:14px}
+#info{position:absolute;bottom:14px;left:14px;max-width:min(360px,70%);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px;color:var(--mute)}
+#info b{display:block;color:var(--ink);font-size:17px}#info span{display:block;font-size:13px}#info small{display:block;color:var(--red)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tools button,.tools select{font:inherit;font-size:14px;min-height:40px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+#quiz{border-color:var(--red);color:var(--red)}
+#cutpos{width:140px;accent-color:var(--red)}
+#chips{display:flex;flex-wrap:wrap;gap:6px;max-height:96px;overflow:auto}
+.chip{display:flex;align-items:center;gap:6px;font:inherit;font-size:13px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--mute);cursor:pointer;opacity:.6}
+.chip.on{opacity:1;color:var(--ink)}.chip.gh{border-style:dashed}.chip i{width:11px;height:11px;border-radius:50%;flex:none}
+.note{font-size:13px;color:var(--mute);margin:0}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}#plate{order:-1;height:72vh;min-height:420px;position:relative}}
+</style>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head>
+<body>
+<header class="top"><h1>منهج العلوم بالموديلات التشريحية</h1><p>ثماني وحدات لجسم الإنسان، كل درس فيها يفتح موديلًا ثلاثي الأبعاد من أطلس Z-Anatomy. دوّر بالسحب، كبّر بعجلة الفأرة أو بإصبعين، واضغط على أي جزء لمعرفة اسمه.</p></header>
+<nav id="tabs" aria-label="الوحدات"></nav>
+<main>
+<section id="lessons" aria-live="polite"></section>
+<aside id="plate">
+ <div class="tools">
+  <button id="reset">إعادة الضبط</button>
+  <label>القطع <select id="cut"><option value="none">بدون</option><option value="x">سهمي</option><option value="z">جبهي</option><option value="y">أفقي</option></select></label>
+  <input id="cutpos" type="range" min="0" max="100" value="50" hidden aria-label="موضع القطع">
+  <button id="quiz">اختبرني</button>
+ </div>
+ <div id="chips" aria-label="الطبقات"></div>
+ <div id="viewer"><canvas id="cv" aria-label="موديل تشريحي ثلاثي الأبعاد"></canvas><div id="vtitle"></div><div id="status">جارٍ تجهيز العارض…</div><div id="info">اضغط على أي جزء من الموديل لمعرفة اسمه.</div></div>
+ <p class="note">الطبقات: اضغط لإظهار أو إخفاء. الطبقة بحدود متقطعة شفافة، اضغطها لتظهر بالكامل. الموديلات من Z-Anatomy وBodyParts3D (CC BY-SA 4.0). الأسماء العربية مسودة تحتاج مراجعة مختص.</p>
+</aside>
+</main>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
