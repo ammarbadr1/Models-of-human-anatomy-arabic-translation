@@ -1,3 +1,4 @@
+import {AR2} from './names_ar.js';
 // قاموس عربي لأسماء البنى الأساسية. المصطلحات تحتاج مراجعة مختص قبل الاعتماد النهائي.
 export const AR = {
 // العظام
@@ -36,6 +37,7 @@ export function clean(n){return n.replace(/\.\d+$/,'').replace(/\.(l|r)$/,'').tr
 export function side(n){const m=n.replace(/\.\d+$/,'').match(/\.(l|r)$/);return m?(m[1]==='l'?'الأيسر':'الأيمن'):''}
 export function arName(raw){
   const n=clean(raw); if(AR[n]) return AR[n];
+  const t=AR2[n]||AR2[n.replace(/[()]/g,'').trim()]; if(t) return t;
   let m;
   if(m=n.match(/^(\w+) rib$/i)) return "الضلع "+ORD[EN[m[1].toLowerCase()]];
   if(m=n.match(/^Costal cartilage of (\w+) rib$/i)) return "الغضروف الضلعي للضلع "+ORD[EN[m[1].toLowerCase()]];

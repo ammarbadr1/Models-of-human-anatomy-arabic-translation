@@ -7,7 +7,8 @@ The Android version of the page "منهج العلوم بالموديلات ال
 What changed from the web page:
 - the fonts (Noto Naskh Arabic, IBM Plex Sans Arabic, both SIL Open Font License) are bundled in `www/fonts/` instead of loaded from Google Fonts;
 - `models/skeleton.json`, `muscles.json`, `vessels.json` and `brain.json` were rebuilt from Z-Anatomy's `Startup.blend` with `build_tools/export_sci.py` (export by layer), then simplified and quantized with glTF-Transform and finished with `build_tools/fix_layers.py`. The page's own copies were too large to copy out of it. Fasciae, bursae and tendon sheaths are not in the muscle model. The other nine models are the page's own files;
-- the Android back button goes back to the previous unit.
+- the Android back button goes back to the previous unit;
+- every part of the models now has an Arabic name: `www/names_ar.js` adds 1,221 names (from the atlas's TA2.csv and translations_ar.tsv, 46 translated by hand), used after the page's own dictionary in `ar.js`.
 
 `android/` is the same small WebView app as `../android_app/android`, with its own app id (`org.zanatomy.science`).
 
