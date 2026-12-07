@@ -50,7 +50,7 @@ function load(f){
     const bin=Uint8Array.from(atob(j.data),c=>c.charCodeAt(0));
     status.textContent=`جارٍ تجهيز ${FILE_AR[f]}…`;
     const g=await new Promise((res,rej)=>loader.parse(bin.buffer,'./',res,rej));
-    const meshes=[], J=g.parser.json; g.scene.traverse(o=>{if(o.isMesh){const as=g.parser.associations.get(o)||g.parser.associations.get(o.parent);if(as&&as.nodes!==undefined&&J.nodes[as.nodes])o.name=J.nodes[as.nodes].name;o.userData.layer=o.userData.layer||o.parent?.userData?.layer;o.userData.base=o.material;o.userData.file=f;
+    const meshes=[], J=g.parser.json; g.scene.traverse(o=>{if(o.isMesh){let as=g.parser.associations.get(o);if(!as||as.nodes===undefined)as=g.parser.associations.get(o.parent);if(as&&as.nodes!==undefined&&J.nodes[as.nodes])o.name=J.nodes[as.nodes].name;o.userData.layer=o.userData.layer||o.parent?.userData?.layer;o.userData.base=o.material;o.userData.file=f;
       if(o.userData.layer==='pleura'||/^(Cornea|Vitreous body|Anterior chamber)/.test(o.name)){o.material=o.userData.base=o.material.clone();o.material.transparent=true;o.material.opacity=.25;o.material.depthWrite=false}
       o.material.side=THREE.DoubleSide; meshes.push(o)}});
     return {root:g.scene,meshes};
@@ -110,7 +110,7 @@ cv.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.cli
   const targets=shown.flatMap(p=>p.meshes).filter(m=>m.visible&&!layerState[m.userData.layer].ghost);
   const hit=ray.intersectObjects(targets,false).find(h=>!renderer.clippingPlanes.length||plane.distanceToPoint(h.point)>=0);
   if(quiz) return answer(hit?.object); pick(hit?hit.object:null)});
-function label(m){const a=arName(m.name), s=side(m.name);return{a:a?(a+(s&&!/الأيمن|الأيسر/.test(a)?' '+s:'')):'',en:clean(m.name)+(s?(s==='الأيسر'?' (left)':' (right)'):'')}}
+function label(m){const a=arName(m.name), s=side(m.name);return{a:a?(a+(s&&!/الأيمن|الأيسر|اليمنى|اليسرى/.test(a)?' (الجهة '+(s==='الأيسر'?'اليسرى':'اليمنى')+')':'')):'',en:clean(m.name)+(s?(s==='الأيسر'?' (left)':' (right)'):'')}}
 function pick(m){selected=m; apply(); const info=$('#info');
   if(!m){info.innerHTML='اضغط على أي جزء من الموديل لمعرفة اسمه.';return}
   const L=label(m); info.innerHTML=`<b>${esc(L.a||'لم يُترجم بعد')}</b><span dir="ltr">${esc(L.en)}</span><small>${esc(LAYERS[m.userData.layer]||'')}</small>`}
