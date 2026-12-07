@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>أطلس التشريح</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "three": "./lib/three.module.js", "three/addons/": "./lib/addons/" } }
+</script>
+</head>
+<body>
+<div id="view"></div>
+
+<header id="bar">
+  <button id="menuBtn" class="icon" aria-label="الأجهزة">☰</button>
+  <div id="searchWrap">
+    <input id="search" type="search" placeholder="ابحث بالعربية أو الإنجليزية…" autocomplete="off">
+    <ul id="results" hidden></ul>
+  </div>
+  <button id="homeBtn" class="icon" aria-label="العرض الافتراضي">⌂</button>
+</header>
+
+<aside id="drawer" hidden>
+  <h2>الأجهزة</h2>
+  <ul id="systems"></ul>
+  <label class="row"><input type="checkbox" id="landmarks"> معالم العظام (نقاط)</label>
+  <label class="row"><input type="checkbox" id="showEn" checked> إظهار الاسم الإنجليزي</label>
+  <button id="showAll" class="wide">إظهار كل ما أُخفي</button>
+  <p class="small">الأطلس مأخوذ من Z-Anatomy (رخصة CC BY-SA 4.0). الترجمة العربية مسودة قيد المراجعة. يعمل التطبيق بدون إنترنت.</p>
+</aside>
+
+<section id="sheet" hidden>
+  <div class="grip"></div>
+  <div class="head">
+    <div>
+      <h3 id="arName"></h3>
+      <div id="enName" class="en"></div>
+      <div id="meta" class="small"></div>
+    </div>
+    <button id="closeSheet" class="icon" aria-label="إغلاق">✕</button>
+  </div>
+  <div class="actions">
+    <button id="focusBtn">تركيز</button>
+    <button id="isolateBtn">عزل</button>
+    <button id="hideBtn">إخفاء</button>
+  </div>
+  <div id="def"></div>
+</section>
+
+<div id="status"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

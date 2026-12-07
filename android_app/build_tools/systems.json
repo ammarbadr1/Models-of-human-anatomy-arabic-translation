@@ -1,0 +1,8 @@
+[{"n":1,"ar":"الجهاز الهيكلي","en":"Skeletal system","on":true},
+ {"n":3,"ar":"المفاصل","en":"Joints","on":false},
+ {"n":4,"ar":"الجهاز العضلي","en":"Muscular system","on":false},
+ {"n":5,"ar":"الجهاز القلبي الوعائي","en":"Cardiovascular system","on":false},
+ {"n":6,"ar":"الأعضاء اللمفاوية","en":"Lymphoid organs","on":false},
+ {"n":7,"ar":"الجهاز العصبي وأعضاء الحس","en":"Nervous system & Sense organs","on":false},
+ {"n":8,"ar":"الأجهزة الحشوية","en":"Visceral systems","on":false},
+ {"n":9,"ar":"مناطق جسم الإنسان","en":"Regions of human body","on":false}]

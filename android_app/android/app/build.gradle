@@ -1,0 +1,43 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'org.zanatomy.arabic'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'org.zanatomy.arabic'
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName '0.1'
+    }
+
+    // the web app (viewer, data, models) is packaged as the APK's assets
+    sourceSets {
+        main.assets.srcDirs = ['../../www']
+    }
+
+    androidResources {
+        // .glb models are already compressed (meshopt)
+        noCompress 'glb'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            // signed with the debug key so the APK installs without extra setup
+            signingConfig signingConfigs.debug
+        }
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.12.1'
+}
